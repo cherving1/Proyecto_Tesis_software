@@ -1,0 +1,28 @@
+<body>
+  <div class="overlay"></div>
+  <header>
+    <h1>REGISTRAR DOCENTE</h1>
+    <br>
+    <div class="logoCole"></div>
+  </header>
+
+  <div class="register-container">
+    <input type="text" class="input-field" placeholder="Nombres y Apellidos" [(ngModel)]="nombres">
+    <input type="text" class="input-field" placeholder="DNI" [(ngModel)]="dni" 
+           (input)="validarDNI($event)" 
+           (keypress)="soloNumeros($event)" 
+           maxlength="8" 
+           pattern="[0-9]*">
+    <input type="password" class="input-field" placeholder="Contraseña" [(ngModel)]="contrasena">
+
+    <select class="input-field" [(ngModel)]="cursoSeleccionado">
+      <option value="" disabled selected>Seleccione un curso</option>
+      <option *ngFor="let curso of cursos" [value]="curso.Curso_ID">{{ curso.Nombre }}</option>
+    </select>
+
+    <div class="buttons-contaniner">
+      <button class="cancel-button" (click)="cancelar()">Cancelar</button>
+      <button class="register-button" (click)="registrar()">Registrar</button>
+    </div>
+  </div>
+</body>

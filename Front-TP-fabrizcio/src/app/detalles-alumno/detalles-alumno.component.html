@@ -1,0 +1,116 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <h2>Perfil del Alumno</h2>
+    <button class="btn-back" (click)="regresar()">
+      <i class="fas fa-arrow-left"></i> Regresar
+    </button>
+  </div>
+
+  <div class="profile-content">
+    <div class="profile-section profile-card">
+      <div class="profile-info">
+        <div class="profile-avatar">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div>
+          <h3>{{ alumno?.nombre }}</h3>
+          <div class="profile-details">
+            <p><span class="detail-label">ID:</span> {{ alumno?.alumno_id }}</p>
+            <p><span class="detail-label">CI:</span> {{ alumno?.ci?.valor }} ({{ alumno?.ci?.categoria }})</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-column-layout">
+      <div class="left-column">
+        <div class="intelligences-section profile-card">
+          <h4 class="section-title">
+            <i class="fas fa-brain"></i> Inteligencias Múltiples
+          </h4>
+          <div class="intelligences-grid">
+            <div *ngFor="let inteligencia of alumno?.inteligencias" class="intelligence-item">
+              <div class="intelligence-header">
+                <span class="intelligence-name">{{ inteligencia.tipo }}</span>
+                <span class="intelligence-score">{{ inteligencia.puntaje }}/10</span>
+              </div>
+              <div class="progress-container">
+                <div class="progress-bar" [style.width.%]="inteligencia.puntaje * 10"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dominant-intelligences">
+            <h5 class="subsection-title">
+              <i class="fas fa-star"></i> Inteligencias predominantes
+            </h5>
+            <div class="badge-container">
+              <span *ngFor="let intel of alumno?.inteligencias_predominantes" class="badge">
+                {{ intel.tipo }} ({{ intel.puntaje }})
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-column">
+        <div class="stats-section profile-card">
+          <h4 class="section-title">
+            <i class="fas fa-chart-bar"></i> Estadísticas Generales
+          </h4>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-value">{{ alumno?.estadisticas?.total_calificaciones }}</div>
+              <div class="stat-label">Total Calificaciones</div>
+            </div>
+            <div class="stat-item highlight">
+              <div class="stat-value">{{ alumno?.promedio | number:'1.2-2' }}</div>
+              <div class="stat-label">Promedio General</div>
+            </div>
+            <div class="stat-item grade-a">
+              <div class="stat-value">{{ alumno?.estadisticas?.calificaciones_a }}</div>
+              <div class="stat-label">Excelente (A) {{ alumno?.estadisticas?.porcentaje_excelente | number:'1.1-1' }}%</div>
+            </div>
+            <div class="stat-item grade-b">
+              <div class="stat-value">{{ alumno?.estadisticas?.calificaciones_b }}</div>
+              <div class="stat-label">Bueno (B) {{ alumno?.estadisticas?.porcentaje_bueno | number:'1.1-1' }}%</div>
+            </div>
+            <div class="stat-item grade-c">
+              <div class="stat-value">{{ alumno?.estadisticas?.calificaciones_c }}</div>
+              <div class="stat-label">Regular (C) {{ alumno?.estadisticas?.porcentaje_regular | number:'1.1-1' }}%</div>
+            </div>
+            <div class="stat-item grade-d">
+              <div class="stat-value">{{ alumno?.estadisticas?.calificaciones_d }}</div>
+              <div class="stat-label">Deficiente (D) {{ alumno?.estadisticas?.porcentaje_deficiente | number:'1.1-1' }}%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="courses-section">
+      <h4 class="section-title">
+        <i class="fas fa-book-open"></i> Cursos y Competencias
+      </h4>
+      <div class="courses-grid">
+        <div *ngFor="let curso of cursos" class="course-card">
+          <h5 class="course-title">{{ curso }}</h5>
+          <div class="competencies-list">
+            <div *ngFor="let comp of alumno?.calificaciones_por_curso[curso]" class="competency-item" [ngClass]="{
+              'grade-a': comp.calificacion === 'A',
+              'grade-b': comp.calificacion === 'B',
+              'grade-c': comp.calificacion === 'C',
+              'grade-d': comp.calificacion === 'D'
+            }">
+              <div class="competency-header">
+                <h6 class="competency-name">{{ comp.competencia }}</h6>
+                <span class="competency-grade">{{ comp.calificacion }}</span>
+              </div>
+              <p class="competency-description">{{ comp.descripcion }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="container">
+  <div class="barra-superior">
+    <div class="buscador">
+      <input
+        type="text"
+        placeholder="🔍 Buscar Alumno"
+        [(ngModel)]="filtro"
+      />
+    </div>
+
+    <div class="perfil-icono">
+      <i class="fa fa-user-circle"></i>
+    </div>
+  </div>
+
+  <div class="contenido">
+    <h2><span class="label">👨‍🏫 Docente:</span> {{ nombreDocente }}</h2>
+
+    <label for="curso">📘 Curso:</label>
+
+    <div class="lista-alumnos">
+      <p><strong>📋 Lista de Alumnos:</strong></p>
+      <div class="alumnos-scroll">
+        <button
+          *ngFor="let alumno of alumnosFiltrados"
+          class="alumno-btn"
+          [routerLink]="['/alumno', alumno.id]"
+        >
+          {{ alumno.nombre }}
+        </button>
+      </div>
+    </div>
+
+    <button (click)="salir()" class="btn-cerrar">
+      <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+    </button>
+  </div>
+</div>

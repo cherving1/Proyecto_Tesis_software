@@ -1,0 +1,97 @@
+<div class="container">
+  <div class="barra-superior">
+    <div class="buscador">
+      <input
+        type="text"
+        placeholder="🔍 Buscar Alumno"
+        (click)="verificarFoccus = true"
+        (input)="verificarFoccus = true"
+        [(ngModel)]="filtro"
+      />
+      <div class="resultado-busqueda" *ngIf="verificarFoccus">
+        <div
+          *ngFor="let alumno of alumnosFiltrados"
+          class="resultado-item"
+          (click)="goToAlumno(alumno.id)"
+        >
+          {{ alumno.nombre }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Botón Detalles ubicado a la derecha -->
+    <div class="barra-boton-derecha">
+      <button class="btn-detalles" (click)="detalles()">
+        <i class="fas fa-info-circle"></i> Detalles
+      </button>
+    </div>
+  </div>
+
+  <div class="contenido-main">
+    <div class="resumen">
+      <h3>📝 Resumen</h3>
+      <p>{{ alumnoSeleccionado.Recomendaciones_Basicas }}</p>
+
+      <div class="inteligencias-box">
+        <h5><i class="fas fa-brain"></i> Inteligencias Múltiples</h5>
+        <div
+          *ngFor="let i of alumnoSeleccionado?.inteligencias"
+          class="barra-inteligencia"
+        >
+          <span class="label-inteligencia">{{ i.Tipo_Inteligencia }}</span>
+          <div class="barra-fondo">
+            <div class="barra-valor" [style.width.%]="i.Puntaje * 10"></div>
+          </div>
+          <span class="puntaje">{{ i.Puntaje }}</span>
+        </div>
+
+        <div *ngIf="inteligenciaPrincipal" class="inteligencia-principal">
+          <strong>Inteligencia predominante:</strong>
+          <p>
+            {{ inteligenciaPrincipal.Tipo_Inteligencia }} ({{ inteligenciaPrincipal.Puntaje }})
+          </p>
+        </div>
+      </div>
+
+      <div class="div-btnR">
+        <button class="btn-regresar" (click)="regresar()">
+          <i class="fas fa-arrow-left"></i> Regresar
+        </button>
+      </div>
+    </div>
+
+    <div class="chatbox">
+      <h2 class="nombre-alumno" *ngIf="alumnoSeleccionado">
+        💬 Alumno: {{ alumnoSeleccionado.Nombre }}
+      </h2>
+
+      <div #chatScroll class="chat-window">
+        <div
+          *ngFor="let mensaje of mensajes"
+          [ngClass]="{
+            'mensaje': true,
+            'usuario': mensaje.emisor === 'usuario',
+            'ia': mensaje.emisor === 'ia'
+          }"
+          [innerHTML]="mensaje.texto"
+        ></div>
+
+        <div *ngIf="escribiendo" class="mensaje ia escribiendo">
+          Escribiendo<span class="puntos">.</span><span class="puntos">.</span><span class="puntos">.</span>
+        </div>
+      </div>
+
+      <div class="input-chat">
+        <input
+          type="text"
+          placeholder="Escribe tu mensaje..."
+          [(ngModel)]="nuevoMensaje"
+          (keyup.enter)="enviarMensaje()"
+        />
+        <button (click)="enviarMensaje()">
+          <i class="fa fa-paper-plane"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
